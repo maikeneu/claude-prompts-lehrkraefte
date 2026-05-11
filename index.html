@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Claude-Prompts für Lehrkräfte | @smartes.klassenzimmer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-dark:#12002E;
+  --bg-mid:#2A0060;
+  --bg-light:#5A0099;
+  --accent:#FF9D00;
+  --accent-hover:#FFB340;
+  --text:#FFFFFF;
+  --text-muted:#9B9BC0;
+  --card-bg:rgba(42,0,96,0.6);
+  --card-border:rgba(155,155,192,0.15);
+  --glass:rgba(26,26,46,0.8);
+  --radius:16px;
+  --radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,sans-serif;
+  background:linear-gradient(165deg,var(--bg-dark) 0%,#1A0045 40%,var(--bg-light) 100%);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+
+/* ── Header ── */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:var(--glass);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--card-border);
+  padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.header-brand{display:flex;align-items:center;gap:12px}
+.header-logo{
+  width:36px;height:36px;
+  background:var(--accent);border-radius:8px;
+  display:grid;place-items:center;
+  font-weight:800;font-size:18px;color:var(--bg-dark);
+}
+.header-title{font-size:15px;font-weight:600}
+.header-title span{color:var(--accent)}
+.header-badge{
+  font-size:12px;font-weight:600;
+  background:rgba(255,157,0,0.15);color:var(--accent);
+  padding:6px 14px;border-radius:20px;
+  border:1px solid rgba(255,157,0,0.3);
+}
+
+/* ── Hero ── */
+.hero{
+  text-align:center;padding:60px 24px 40px;
+  max-width:720px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-block;
+  font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:16px;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,44px);font-weight:800;
+  line-height:1.15;margin-bottom:16px;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{
+  font-size:16px;color:var(--text-muted);
+  line-height:1.6;max-width:520px;margin:0 auto;
+}
+
+/* ── Filter ── */
+.filter-bar{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  padding:0 24px 32px;max-width:900px;margin:0 auto;
+}
+.filter-btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  padding:8px 18px;border-radius:20px;
+  border:1px solid var(--card-border);
+  background:transparent;color:var(--text-muted);
+  cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:rgba(255,157,0,0.15);color:var(--accent);
+  border-color:rgba(255,157,0,0.4);
+}
+
+/* ── Grid ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;padding:0 24px 80px;
+  max-width:1200px;margin:0 auto;
+}
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:24px;
+  cursor:pointer;
+  transition:all .25s ease;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--accent);opacity:0;transition:opacity .25s;
+}
+.card:hover{
+  border-color:rgba(255,157,0,0.3);
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.3);
+}
+.card:hover::before{opacity:1}
+.card-num{
+  font-size:13px;font-weight:700;color:var(--accent);
+  margin-bottom:8px;letter-spacing:0.5px;
+}
+.card-title{font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.card-cat{
+  display:inline-block;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-muted);
+  background:rgba(155,155,192,0.1);
+  padding:4px 10px;border-radius:6px;
+  margin-bottom:12px;
+}
+.card-desc{font-size:13px;color:var(--text-muted);line-height:1.5}
+.card-arrow{
+  position:absolute;bottom:20px;right:20px;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,157,0,0.1);
+  display:grid;place-items:center;
+  color:var(--accent);font-size:14px;
+  transition:all .25s;
+}
+.card:hover .card-arrow{background:var(--accent);color:var(--bg-dark)}
+
+/* ── Modal ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,0,25,0.85);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:flex-start;justify-content:center;
+  padding:40px 20px;overflow-y:auto;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:linear-gradient(180deg,#1A0045 0%,var(--bg-dark) 100%);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  width:100%;max-width:760px;
+  padding:0;
+  animation:modalIn .3s ease;
+  position:relative;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.modal-header{
+  padding:32px 32px 0;
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.modal-num{font-size:14px;font-weight:700;color:var(--accent)}
+.modal-cat{
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-muted);margin-top:4px;
+}
+.modal-close{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(155,155,192,0.1);border:none;
+  color:var(--text);font-size:18px;cursor:pointer;
+  display:grid;place-items:center;transition:all .2s;
+  flex-shrink:0;
+}
+.modal-close:hover{background:rgba(255,157,0,0.2);color:var(--accent)}
+
+.modal-body{padding:24px 32px 32px}
+.modal-title{font-size:clamp(22px,4vw,28px);font-weight:800;margin-bottom:20px;line-height:1.2}
+
+/* Form */
+.form-section{margin-bottom:28px}
+.form-section h3{
+  font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--accent);margin-bottom:16px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid.single{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:13px;font-weight:600;color:var(--text-muted)}
+.form-input,.form-select,.form-textarea{
+  font-family:inherit;font-size:14px;
+  background:rgba(155,155,192,0.08);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;color:var(--text);
+  transition:border-color .2s;
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(155,155,192,0.4)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,157,0,0.1);
+}
+.form-textarea{resize:vertical;min-height:80px}
+.form-select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239B9BC0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;
+}
+.form-select option{background:var(--bg-dark);color:var(--text)}
+
+/* Output */
+.output-section{
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.output-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  border-bottom:1px solid var(--card-border);
+}
+.output-label{font-size:13px;font-weight:600;color:var(--text-muted)}
+.output-actions{display:flex;gap:8px}
+.btn-copy,.btn-reset{
+  font-family:inherit;font-size:12px;font-weight:600;
+  padding:6px 14px;border-radius:8px;border:none;cursor:pointer;
+  transition:all .2s;
+}
+.btn-copy{background:var(--accent);color:var(--bg-dark)}
+.btn-copy:hover{background:var(--accent-hover)}
+.btn-copy.copied{background:#22c55e}
+.btn-reset{background:rgba(155,155,192,0.1);color:var(--text-muted)}
+.btn-reset:hover{color:var(--text)}
+.output-text{
+  padding:20px;
+  font-size:14px;line-height:1.7;
+  color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+  max-height:400px;overflow-y:auto;
+}
+.output-text .placeholder{
+  color:var(--accent);font-weight:600;
+  background:rgba(255,157,0,0.1);
+  padding:1px 6px;border-radius:4px;
+}
+
+/* Nav arrows */
+.modal-nav{
+  display:flex;justify-content:space-between;
+  padding:0 32px 28px;
+}
+.nav-btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  background:rgba(155,155,192,0.1);border:1px solid var(--card-border);
+  color:var(--text-muted);
+  padding:10px 20px;border-radius:var(--radius-sm);
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-btn:disabled{opacity:0.3;cursor:default}
+.nav-btn:disabled:hover{border-color:var(--card-border);color:var(--text-muted)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(155,155,192,0.2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(155,155,192,0.4)}
+
+/* Footer */
+.footer{
+  text-align:center;padding:40px 24px 60px;
+  border-top:1px solid var(--card-border);
+  max-width:600px;margin:0 auto;
+}
+.footer p{font-size:13px;color:var(--text-muted);line-height:1.6}
+.footer a{color:var(--accent);text-decoration:none;font-weight:600}
+.footer a:hover{text-decoration:underline}
+
+/* Responsive */
+@media(max-width:640px){
+  .header{padding:12px 16px}
+  .hero{padding:40px 16px 24px}
+  .filter-bar{padding:0 16px 24px}
+  .grid{padding:0 16px 60px;grid-template-columns:1fr}
+  .modal-body,.modal-header,.modal-nav{padding-left:20px;padding-right:20px}
+  .form-grid{grid-template-columns:1fr}
+  .modal-overlay{padding:20px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">S</div>
+    <div class="header-title">@smartes.<span>klassenzimmer</span></div>
+  </div>
+  <div class="header-badge">20 Prompts</div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">Kostenlose Promptsammlung</div>
+  <h1>20 <em>Claude-Prompts</em>, die deinen Unterricht verändern</h1>
+  <p>Wähle einen Prompt, fülle deine Angaben ein und kopiere das Ergebnis direkt in Claude.</p>
+</section>
+
+<div class="filter-bar" id="filterBar"></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-num" id="modalNum"></div>
+        <div class="modal-cat" id="modalCat"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Schließen">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="form-section">
+        <h3>Deine Angaben</h3>
+        <div class="form-grid" id="formFields"></div>
+      </div>
+      <div class="output-section">
+        <div class="output-header">
+          <span class="output-label">Dein fertiger Prompt</span>
+          <div class="output-actions">
+            <button class="btn-reset" id="btnReset">Zurücksetzen</button>
+            <button class="btn-copy" id="btnCopy">Kopieren</button>
+          </div>
+        </div>
+        <div class="output-text" id="outputText"></div>
+      </div>
+    </div>
+    <div class="modal-nav">
+      <button class="nav-btn" id="navPrev">&#8592; Vorheriger</button>
+      <button class="nav-btn" id="navNext">Nächster &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Erstellt von Maike Neuheisel<br>Lehrerin und KI-Coach<br><br>
+  Alle Prompts funktionieren mit <a href="https://claude.ai" target="_blank">Claude</a> (kostenlos nutzbar).<br>
+  Mehr Anleitungen auf <a href="https://instagram.com/smartes.klassenzimmer" target="_blank">@smartes.klassenzimmer</a></p>
+</footer>
+
+<script>
+const prompts = [
+  {
+    num: 1, cat: "Unterricht planen", title: "Der Stundenplanungs-Prompt",
+    desc: "Komplette Unterrichtsstunde mit Phasen, Methoden, Differenzierung und Materialliste.",
+    fields: [
+      { id: "fach", label: "Fach", placeholder: "z.B. Biologie", type: "text" },
+      { id: "schulart", label: "Schulart", placeholder: "z.B. Gymnasium, Realschule", type: "text" },
+      { id: "bundesland", label: "Bundesland", placeholder: "z.B. Baden-Württemberg", type: "text" },
+      { id: "thema", label: "Thema", placeholder: "z.B. Fotosynthese", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 7", type: "text" }
+    ],
+    template: `Du bist eine erfahrene Lehrkraft für {fach} an einer {schulart} in {bundesland}.
+
+Erstelle eine vollständige Unterrichtsstunde (45 Minuten) zum Thema {thema} für Klasse {stufe}.
+
+Berücksichtige dabei:
+- Lernziel: Was sollen die Schülerinnen und Schüler am Ende können?
+- Einstieg (5-8 Min): Ein aktivierender Impuls, der Vorwissen aktiviert
+- Erarbeitungsphase (15-20 Min): Methodenwechsel einbauen
+- Sicherungsphase (10 Min): Ergebnisse festhalten
+- Abschluss (5 Min): Transfer oder Reflexion
+- Differenzierung: Je eine Variante für leistungsstarke und förderbedürftige Lernende
+- Benötigtes Material: Liste alles auf, was ich vorbereiten muss
+
+Gib die Stunde als übersichtliche Tabelle mit Spalten: Phase | Zeit | Inhalt/Aktivität | Sozialform | Material.`
+  },
+  {
+    num: 2, cat: "Arbeitsblätter", title: "Der Arbeitsblatt-Generator",
+    desc: "Dreistufiges Arbeitsblatt mit Lösungsschlüssel, direkt druckfertig.",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 5", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Deutsch", type: "text" },
+      { id: "thema", label: "Thema", placeholder: "z.B. Satzglieder bestimmen", type: "text" }
+    ],
+    template: `Erstelle ein Arbeitsblatt für Klasse {stufe} im Fach {fach} zum Thema {thema}.
+
+Anforderungen:
+- Titel und kurze Einleitung (2 Sätze, die das Thema einordnen)
+- 3 Aufgabenblöcke mit steigendem Schwierigkeitsgrad:
+  Block 1 "Wissen" (2 Aufgaben): Grundlagen wiedergeben und zuordnen
+  Block 2 "Verstehen" (2 Aufgaben): Zusammenhänge erklären und anwenden
+  Block 3 "Knobeln" (1 Aufgabe): Transferaufgabe oder kreative Problemlösung
+- Jede Aufgabe mit klarer Arbeitsanweisung (Operator + was genau zu tun ist)
+- Platz für Antworten einplanen (Anzahl Zeilen angeben)
+- Am Ende: Lösungsschlüssel auf separater Seite
+
+Formatiere alles so, dass ich es direkt ausdrucken kann.`
+  },
+  {
+    num: 3, cat: "Differenzieren", title: "Der Differenzierungs-Prompt",
+    desc: "Gleiche Aufgabe in drei Niveaustufen mit angepassten Hilfestellungen.",
+    fields: [
+      { id: "fach", label: "Fach", placeholder: "z.B. Mathematik", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 8", type: "text" },
+      { id: "thema", label: "Thema der Stunde", placeholder: "z.B. Lineare Funktionen", type: "text" }
+    ],
+    template: `Ich unterrichte {fach} in Klasse {stufe}. Das Thema der Stunde ist {thema}.
+
+In meiner Klasse habe ich drei Leistungsgruppen:
+- Gruppe A: Braucht mehr Struktur und einfachere Sprache
+- Gruppe B: Arbeitet auf Regelniveau
+- Gruppe C: Braucht zusätzliche Herausforderung und Vertiefung
+
+Erstelle die gleiche Aufgabenstellung in drei Varianten:
+
+Für jede Variante:
+1. Formuliere die Aufgabe so, dass das Lernziel gleich bleibt
+2. Passe Komplexität, Textmenge und Hilfestellungen an
+3. Gruppe A bekommt zusätzlich: Wortbausteine, Satzstarter oder ein Beispiel
+4. Gruppe C bekommt zusätzlich: eine weiterführende Frage oder Forscheraufgabe
+
+Kennzeichne die drei Varianten mit Sternen: ★ (Basis), ★★ (Regel), ★★★ (Profi), damit ich sie schnell zuordnen kann.`
+  },
+  {
+    num: 4, cat: "Elternbriefe", title: "Der Elternbrief-Prompt",
+    desc: "Professioneller Elternbrief mit Rückmeldeschnitt in einfacher Sprache.",
+    fields: [
+      { id: "anlass", label: "Anlass", placeholder: "z.B. Klassenfahrt, Elternabend, Projektwoche", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 6a", type: "text" },
+      { id: "schulart", label: "Schulart", placeholder: "z.B. Gesamtschule", type: "text" },
+      { id: "infos", label: "Wichtige Infos", placeholder: "Datum, Kosten, was mitzubringen ist...", type: "textarea" }
+    ],
+    template: `Formuliere einen Elternbrief für folgende Situation:
+
+Anlass: {anlass}
+Klasse: {stufe}
+Schulart: {schulart}
+Wichtige Infos: {infos}
+
+Der Brief soll:
+- Freundlich und wertschätzend formuliert sein
+- Klar strukturiert mit den wichtigsten Infos auf einen Blick
+- Einen Rückmeldeschnitt am Ende haben (falls sinnvoll)
+- Maximal eine DIN-A4-Seite lang sein
+- In einfacher Sprache geschrieben sein (viele Eltern sprechen Deutsch nicht als Muttersprache)
+
+Beginne mit "Liebe Eltern und Erziehungsberechtigte" und ende mit einem positiven Satz.`
+  },
+  {
+    num: 5, cat: "Quizze", title: "Der Quiz-Prompt",
+    desc: "10 Fragen in drei Formaten mit Lösungsbogen und Punkteskala.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Mittelalter", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 7", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Geschichte", type: "text" }
+    ],
+    template: `Erstelle ein Quiz zum Thema {thema} für Klasse {stufe} im Fach {fach}.
+
+Das Quiz soll enthalten:
+- 10 Fragen in drei Formaten gemischt:
+  - 4x Multiple Choice (je 4 Antwortmöglichkeiten, genau eine richtig)
+  - 3x Lückentext (ein Satz mit einer Lücke)
+  - 3x Wahr oder Falsch
+- Die Fragen beginnen einfach und werden schwieriger
+- Frage 10 ist eine Schätzfrage oder Fun-Fact-Frage zum Thema
+
+Erstelle zusätzlich:
+- Einen Lösungsbogen mit kurzen Erklärungen, warum die Antwort richtig ist
+- Eine Punkteskala: 0-4 "Einsteiger", 5-7 "Kenner", 8-10 "Profi"
+
+Formatiere Quiz und Lösungsbogen getrennt, damit ich sie separat ausdrucken kann.`
+  },
+  {
+    num: 6, cat: "Escape Rooms", title: "Der Escape-Room-Prompt",
+    desc: "Kompletter Escape Room mit 5 Rätseln, Rollenkarten und Lehrerhandreichung.",
+    fields: [
+      { id: "fach", label: "Fach", placeholder: "z.B. Physik", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 9", type: "text" },
+      { id: "thema", label: "Thema", placeholder: "z.B. Stromkreise", type: "text" }
+    ],
+    template: `Entwickle einen Escape Room für den Unterricht.
+
+Rahmendaten:
+- Fach: {fach}, Klasse {stufe}
+- Thema: {thema}
+- Dauer: 45 Minuten (eine Schulstunde)
+- Gruppengröße: 4-5 Schüler pro Team
+- Materialien: Nur das, was in einem normalen Klassenzimmer vorhanden ist (Papier, Schere, Stifte, evtl. Tablets)
+
+Der Escape Room braucht:
+1. Eine Geschichte/ein Szenario, das zum Thema passt und motiviert
+2. 5 Rätsel/Stationen, die aufeinander aufbauen (jedes Rätsel gibt einen Code oder Hinweis für das nächste)
+3. Jedes Rätsel prüft einen anderen Aspekt des Themas ab
+4. Eine finale Lösung, die das "Entkommen" ermöglicht
+5. Für jedes Rätsel: Aufgabenblatt + Lösung + einen Hinweis-Umschlag für Teams die nicht weiterkommen
+
+Gib mir auch eine Lehrerhandreichung mit Setup-Anleitung und Zeitplan.`
+  },
+  {
+    num: 7, cat: "Projektideen", title: "Der Projektideen-Prompt",
+    desc: "3 Projektideen mit Zeitplan, Bewertungskriterien und Stolperstellen.",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 10", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Informatik", type: "text" },
+      { id: "dauer", label: "Dauer", placeholder: "z.B. 2 Wochen, 6 Stunden", type: "text" },
+      { id: "ressourcen", label: "Verfügbare Ressourcen", placeholder: "z.B. Tablets, Internetzugang, Werkraum", type: "text" },
+      { id: "bezug", label: "Curricularer Bezug", placeholder: "z.B. Algorithmen und Datenstrukturen", type: "text" }
+    ],
+    template: `Ich suche eine Projektidee für Klasse {stufe} im Fach {fach}.
+
+Rahmenbedingungen:
+- Dauer: {dauer}
+- Die Schülerinnen und Schüler sollen möglichst selbstständig arbeiten
+- Verfügbare Ressourcen: {ressourcen}
+- Curricularer Bezug: {bezug}
+
+Gib mir 3 verschiedene Projektideen. Für jede Idee brauche ich:
+1. Projektname und eine motivierende Beschreibung in 2-3 Sätzen
+2. Konkretes Endprodukt (was entsteht am Ende?)
+3. Groben Zeitplan mit Meilensteinen
+4. Welche Kompetenzen werden gefördert?
+5. Bewertungskriterien (was genau bewerte ich?)
+6. Eine mögliche Stolperstelle und wie ich sie vermeide`
+  },
+  {
+    num: 8, cat: "Wochenpläne", title: "Der Wochenplan-Prompt",
+    desc: "Wochenplan mit Pflicht- und Wahlaufgaben, Selbsteinschätzung und Zeitangaben.",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 4", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Sachunterricht", type: "text" },
+      { id: "datum_von", label: "Woche von", placeholder: "z.B. 12.05.2026", type: "text" },
+      { id: "datum_bis", label: "Woche bis", placeholder: "z.B. 16.05.2026", type: "text" },
+      { id: "thema", label: "Thema der Woche", placeholder: "z.B. Wasser und Wasserkreislauf", type: "text" },
+      { id: "stunden", label: "Stunden pro Woche", placeholder: "z.B. 4", type: "text" }
+    ],
+    template: `Erstelle einen Wochenplan für Klasse {stufe} im Fach {fach} für die Woche vom {datum_von} bis {datum_bis}.
+
+Thema der Woche: {thema}
+Stunden pro Woche: {stunden}
+
+Der Wochenplan soll enthalten:
+- Pflichtaufgaben (müssen alle bearbeiten): 4 Aufgaben
+- Wahlaufgaben (mindestens 2 davon bearbeiten): 4 Aufgaben
+- Eine Sternchenaufgabe für schnelle Lernende
+- Für jede Aufgabe: Was genau zu tun ist, welches Material gebraucht wird, geschätzte Bearbeitungszeit
+- Ein Feld "Das habe ich geschafft" zum Abhaken
+- Ein Feld für Selbsteinschätzung (Smileys oder Ampel)
+
+Formatiere den Plan als übersichtliche Tabelle, die auf eine DIN-A4-Seite passt.`
+  },
+  {
+    num: 9, cat: "Fördermaterial", title: "Der Fördermaterial-Prompt",
+    desc: "Diagnose-Check, gestufte Übungen und Merkkarte für gezieltes Fördern.",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 6", type: "text" },
+      { id: "problem", label: "Konkretes Problem", placeholder: "z.B. Bruchrechnung verstehen, Leseverständnis bei Sachtexten", type: "textarea" },
+      { id: "alter", label: "Alter der Schüler", placeholder: "z.B. 12", type: "text" }
+    ],
+    template: `Ein Schüler / eine Schülerin in Klasse {stufe} hat Schwierigkeiten mit {problem}.
+
+Erstelle gezieltes Fördermaterial:
+
+1. Diagnose-Check: 5 kurze Aufgaben, mit denen ich herausfinden kann, wo genau das Problem liegt
+2. Erklärung: Das Thema in einfacher Sprache, mit einem Alltagsbeispiel, das ein {alter}-Jähriger versteht
+3. Übungen mit Gerüst: 4 Aufgaben mit abnehmender Hilfestellung
+   - Aufgabe 1: Komplett vorgemacht (Musterbeispiel)
+   - Aufgabe 2: Teilweise vorgegeben, Lücken ausfüllen
+   - Aufgabe 3: Nur noch Satzstarter/Hinweise
+   - Aufgabe 4: Eigenständig, aber mit Checkliste zur Selbstkontrolle
+4. Eine Merkkarte im Postkartenformat (die wichtigsten Regeln auf einen Blick)`
+  },
+  {
+    num: 10, cat: "Tafelbilder", title: "Der Tafelbild-Prompt",
+    desc: "Strukturiertes Tafelbild für dreiteilige Tafel als ASCII-Skizze.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Zellatmung", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 10", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Biologie", type: "text" }
+    ],
+    template: `Strukturiere ein Tafelbild zum Thema {thema} für Klasse {stufe} im Fach {fach}.
+
+Das Tafelbild soll:
+- Auf eine klassische dreiteilige Schultafel passen (linker Flügel, Mitte, rechter Flügel)
+- Links: Lernziel und Schlüsselbegriffe
+- Mitte: Hauptinhalt als Struktur (Mindmap, Flussdiagramm, Tabelle oder Zeitstrahl, je nachdem was am besten passt)
+- Rechts: Merksatz und Aufgabe
+
+Regeln:
+- Maximal 40 Wörter pro Tafelabschnitt
+- Nutze Farben strategisch: Rot für Schlüsselbegriffe, Blau für Beispiele, Grün für Merksätze
+- Verwende Pfeile, Symbole und Rahmen statt langer Texte
+- Die Schüler sollen das Tafelbild in 5 Minuten ins Heft übernehmen können
+
+Stelle das Tafelbild als ASCII-Skizze dar, damit ich sehe wie es räumlich aufgeteilt ist.`
+  },
+  {
+    num: 11, cat: "Präsentationen", title: "Der Präsentations-Prompt",
+    desc: "10-12 Folien mit Moderationsnotizen und Interaktionsfolien.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Klimawandel", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 9", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Erdkunde", type: "text" },
+      { id: "ziel", label: "Ziel der Präsentation", placeholder: "z.B. Einführung ins Thema, Wiederholung, Vertiefung", type: "text" }
+    ],
+    template: `Erstelle eine Folienpräsentation zum Thema {thema} für Klasse {stufe} im Fach {fach}.
+
+Anforderungen:
+- Umfang: 10-12 Folien
+- Ziel: {ziel}
+
+Für jede Folie brauche ich:
+1. Folientitel
+2. Inhalt (maximal 5 Bulletpoints oder eine zentrale Aussage)
+3. Vorschlag für ein passendes Bild oder Diagramm
+4. Moderationsnotiz: Was ich als Lehrkraft dazu sage (2-3 Sätze)
+
+Die Präsentation soll enthalten:
+- Einstiegsfolie mit einer provokanten Frage oder einem überraschenden Fakt
+- Mindestens 2 Interaktionsfolien (Frage ans Plenum, kurze Partnerarbeit, Abstimmung)
+- Eine Zusammenfassungsfolie mit den 3 wichtigsten Erkenntnissen
+- Eine Abschlussfolie mit Arbeitsauftrag`
+  },
+  {
+    num: 12, cat: "Klassenarbeiten", title: "Der Klassenarbeits-Prompt",
+    desc: "Klassenarbeit mit Erwartungshorizont und Notenschlüssel.",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 8", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Englisch", type: "text" },
+      { id: "themen", label: "Themen", placeholder: "z.B. Simple Past, Present Perfect, Textverständnis", type: "textarea" },
+      { id: "dauer", label: "Dauer in Minuten", placeholder: "z.B. 45", type: "text" },
+      { id: "punkte", label: "Gesamtpunktzahl", placeholder: "z.B. 50", type: "text" }
+    ],
+    template: `Entwirf eine Klassenarbeit für Klasse {stufe} im Fach {fach}.
+
+Thema/Themen: {themen}
+Dauer: {dauer} Minuten
+Anforderungsbereiche laut Lehrplan: Reproduktion, Reorganisation, Transfer
+
+Die Klassenarbeit soll enthalten:
+- Einen Kopf mit Platz für Name, Datum, Klasse, Note, Punkte
+- Aufgaben verteilt auf drei Anforderungsbereiche:
+  AFB I (ca. 40% der Punkte): Wissen wiedergeben, Fakten benennen
+  AFB II (ca. 40%): Zusammenhänge erklären, Material auswerten
+  AFB III (ca. 20%): Beurteilen, Stellung nehmen, Transfer
+- Klare Operatoren in jeder Aufgabenstellung
+- Punkteangabe pro Aufgabe
+- Gesamtpunktzahl: {punkte}
+
+Erstelle zusätzlich:
+- Einen Erwartungshorizont mit Musterlösungen und Punkteverteilung
+- Einen Notenschlüssel (Prozentgrenzen für Noten 1-6)`
+  },
+  {
+    num: 13, cat: "Feedback", title: "Der Feedback-Prompt",
+    desc: "Individuelles Feedback in zwei Varianten: für Schüler und Elternsprechtag.",
+    fields: [
+      { id: "kontext", label: "Kontext", placeholder: "z.B. Aufsatz, Präsentation, Projektarbeit", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Deutsch", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 7", type: "text" },
+      { id: "gut", label: "Was war gut?", placeholder: "2-3 Stichpunkte", type: "textarea" },
+      { id: "besser", label: "Was muss besser werden?", placeholder: "2-3 Stichpunkte", type: "textarea" },
+      { id: "alter", label: "Alter des Schülers", placeholder: "z.B. 13", type: "text" }
+    ],
+    template: `Ich muss schriftliches Feedback geben. Hier sind die Rahmendaten:
+
+Kontext: {kontext}
+Fach: {fach}, Klasse {stufe}
+Was war gut: {gut}
+Was muss besser werden: {besser}
+
+Formuliere daraus ein individuelles Feedback, das:
+- Mit einer konkreten Stärke beginnt (nicht mit allgemeinem Lob)
+- Maximal 2 Verbesserungspunkte benennt (zu viel überfordert)
+- Für jeden Verbesserungspunkt einen konkreten nächsten Schritt nennt ("Beim nächsten Mal probiere...")
+- Ermutigend endet, ohne unehrlich zu sein
+- In einer Sprache geschrieben ist, die ein {alter}-Jähriger versteht
+- Maximal 80 Wörter lang ist
+
+Gib mir 2 Varianten: eine für direktes Schülerfeedback und eine für den Elternsprechtag.`
+  },
+  {
+    num: 14, cat: "Texte vereinfachen", title: "Der Text-Vereinfacher",
+    desc: "Text in drei Sprachniveaus vereinfachen (A2, B1, B2).",
+    fields: [
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 8", type: "text" },
+      { id: "text", label: "Text zum Vereinfachen", placeholder: "Füge hier den Text ein, der vereinfacht werden soll...", type: "textarea" }
+    ],
+    template: `Vereinfache den folgenden Text für Klasse {stufe}:
+
+{text}
+
+Regeln für die Vereinfachung:
+- Satzlänge: Maximal 12 Wörter pro Satz
+- Nur ein Gedanke pro Satz
+- Fremdwörter und Fachbegriffe erklären (in Klammern dahinter oder als Fußnote)
+- Passive Formulierungen in aktive umwandeln
+- Abstrakte Konzepte mit einem konkreten Beispiel greifbar machen
+- Zwischenüberschriften einfügen, die den Inhalt zusammenfassen
+
+Erstelle drei Versionen:
+1. Leichte Sprache (Niveau A2, für DaZ-Lernende)
+2. Einfache Sprache (Niveau B1, für förderbedürftige Lernende)
+3. Vereinfachte Sprache (Niveau B2, für die Mehrheit der Klasse)
+
+Markiere die Schlüsselbegriffe, die in allen drei Versionen gleich bleiben sollen, fett.`
+  },
+  {
+    num: 15, cat: "Rollenspiele", title: "Der Rollenspiel-Prompt",
+    desc: "Komplettes Rollenspiel mit Rollenkarten, Beobachtungsbogen und Reflexion.",
+    fields: [
+      { id: "fach", label: "Fach", placeholder: "z.B. Ethik", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 9", type: "text" },
+      { id: "thema", label: "Thema", placeholder: "z.B. Organspende", type: "text" },
+      { id: "teilnehmer", label: "Teilnehmer pro Gruppe", placeholder: "z.B. 4", type: "text" }
+    ],
+    template: `Entwickle ein Rollenspiel für den Unterricht.
+
+Fach: {fach}, Klasse {stufe}
+Thema: {thema}
+Dauer: 15-20 Minuten
+Teilnehmer pro Gruppe: {teilnehmer} Schüler
+
+Das Rollenspiel braucht:
+1. Ausgangssituation: Ein realistisches Szenario, das zum Thema passt und eine Entscheidung oder einen Konflikt enthält
+2. Rollenkarten: Für jede Rolle eine Karte mit:
+   - Name und Hintergrund der Figur (2 Sätze)
+   - Ziel dieser Figur
+   - 3 Argumente oder Positionen, die diese Figur vertritt
+   - Ein Geheimnis oder eine Information, die nur diese Figur kennt
+3. Beobachtungsbogen: 4 Fragen, die das Publikum während des Rollenspiels beantworten soll
+4. Reflexionsfragen: 3 Fragen für die anschließende Auswertung im Plenum
+
+Achte darauf, dass keine Rolle "die richtige" Position hat. Alle Perspektiven sollen nachvollziehbar sein.`
+  },
+  {
+    num: 16, cat: "Hefteinträge", title: "Der Hefteintrag-Prompt",
+    desc: "Strukturierter Hefteintrag mit Farbkodierung und Merksatz.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Der Dreisatz", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 7", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Mathematik", type: "text" }
+    ],
+    template: `Formuliere einen Hefteintrag zum Thema {thema} für Klasse {stufe} im Fach {fach}.
+
+Der Hefteintrag soll:
+- Eine klare Überschrift haben
+- Den Inhalt der Stunde so zusammenfassen, dass ein Schüler, der krank war, alles versteht
+- Maximal eine halbe DIN-A4-Seite lang sein
+- Fachbegriffe beim ersten Auftreten fett markieren und kurz erklären
+- Einen Merksatz enthalten, der sich gut einprägen lässt (farbig hervorgehoben)
+- Ein Beispiel oder eine Skizze enthalten, die den Inhalt veranschaulicht
+- Falls sinnvoll: Eine kleine Tabelle oder Grafik statt Fließtext
+
+Formatiere den Hefteintrag so, dass klar erkennbar ist, was die Schüler in welcher Farbe schreiben sollen:
+- Schwarz: Normaltext
+- Rot: Überschriften
+- Grün: Merksatz
+- Blau: Beispiele`
+  },
+  {
+    num: 17, cat: "Bewertung", title: "Der Bewertungsraster-Prompt",
+    desc: "Bewertungsrubrik mit 4 Niveaustufen und Schüler-Selbstcheck.",
+    fields: [
+      { id: "leistung", label: "Art der Leistung", placeholder: "z.B. Vortrag, Plakat, Portfolio", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Kunst", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 5", type: "text" },
+      { id: "thema", label: "Thema", placeholder: "z.B. Landschaftsmalerei", type: "text" }
+    ],
+    template: `Erstelle ein Bewertungsraster (Rubrik) für folgende Leistung:
+
+Art der Leistung: {leistung}
+Fach: {fach}, Klasse {stufe}
+Thema: {thema}
+
+Das Raster soll:
+- 4-5 Bewertungskriterien enthalten (z.B. Inhalt, Darstellung, Sprache, Kreativität, Zusammenarbeit)
+- 4 Niveaustufen pro Kriterium: "herausragend", "gut", "ausreichend", "nicht ausreichend"
+- Für jede Zelle eine konkrete Beschreibung (nicht nur "gut gemacht", sondern was genau zu sehen sein muss)
+- Punkte pro Stufe: 4, 3, 2, 1
+- Eine Gesamtpunktzahl und eine Umrechnung in Noten
+
+Erstelle das Raster als Tabelle.
+
+Erstelle zusätzlich eine schülerfreundliche Version zum Selbstcheck: gleiche Kriterien, aber als Ich-Aussagen formuliert ("Ich habe mindestens 3 Quellen verwendet").`
+  },
+  {
+    num: 18, cat: "Unterrichtseinstiege", title: "Der Einstiegs-Prompt",
+    desc: "5 verschiedene Einstiegstypen: provokant, visuell, aktiv, narrativ, spielerisch.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Industrielle Revolution", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 8", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Geschichte", type: "text" }
+    ],
+    template: `Gib mir 5 verschiedene Unterrichtseinstiege zum Thema {thema} für Klasse {stufe} im Fach {fach}.
+
+Jeder Einstieg soll:
+- In maximal 5 Minuten durchführbar sein
+- Vorwissen der Schüler aktivieren oder Neugier wecken
+- Ohne aufwendige Vorbereitung funktionieren
+
+Ich brauche verschiedene Typen:
+1. Einen provokanten Einstieg (überraschende These, Widerspruch, Irritation)
+2. Einen visuellen Einstieg (Bild, Karikatur, kurzes Video beschreiben)
+3. Einen aktivierenden Einstieg (Schüler tun sofort etwas, Bewegung, Abstimmung)
+4. Einen narrativen Einstieg (kurze Geschichte, Fallbeispiel, Alltagssituation)
+5. Einen spielerischen Einstieg (Rätsel, Quiz-Frage, Schätzfrage)
+
+Für jeden Einstieg: Beschreibe in 3-4 Sätzen, was genau ich mache, was die Schüler tun, und wie ich die Überleitung zum Stundenthema schaffe.`
+  },
+  {
+    num: 19, cat: "Recherche", title: "Der Recherche-Prompt",
+    desc: "Sachanalyse, didaktische Reduktion, Schülervorstellungen und Alltagsbezug.",
+    fields: [
+      { id: "thema", label: "Thema", placeholder: "z.B. Genetik und Vererbung", type: "text" },
+      { id: "fach", label: "Fach", placeholder: "z.B. Biologie", type: "text" },
+      { id: "stufe", label: "Klassenstufe", placeholder: "z.B. 10", type: "text" },
+      { id: "alter", label: "Alter der Schüler", placeholder: "z.B. 16", type: "text" }
+    ],
+    template: `Ich bereite eine Unterrichtseinheit zum Thema {thema} vor (Fach {fach}, Klasse {stufe}).
+
+Unterstütze meine Recherche:
+
+1. Sachanalyse: Erkläre mir das Thema fachlich korrekt in maximal 300 Wörtern. Was sind die zentralen Konzepte, die ich als Lehrkraft sicher beherrschen muss?
+
+2. Didaktische Reduktion: Was davon ist für Klasse {stufe} relevant? Was lasse ich bewusst weg und warum?
+
+3. Typische Schülervorstellungen: Welche Fehlvorstellungen oder naiven Konzepte bringen Schüler zu diesem Thema häufig mit? Liste mindestens 3 auf.
+
+4. Lebensweltbezug: 3 konkrete Beispiele aus dem Alltag von {alter}-Jährigen, die das Thema greifbar machen
+
+5. Aktualität: Gibt es aktuelle Bezüge (Nachrichten, Trends, Social Media), die das Thema für die Zielgruppe relevant machen?
+
+6. Quellen: Empfiehl mir 3 gute Quellen für die weitere Vorbereitung (Schulbuch-Alternativen, Websites, Videos).`
+  },
+  {
+    num: 20, cat: "Organisation", title: "Der Organisations-Prompt",
+    desc: "Checklisten, Routinen und Formulierungsbausteine für den Schulalltag.",
+    fields: [
+      { id: "faecher", label: "Deine Fächer", placeholder: "z.B. Mathe, Sport, Informatik", type: "text" },
+      { id: "klassen", label: "Deine Klassen", placeholder: "z.B. 5a, 7b, 9c", type: "text" },
+      { id: "herausforderung", label: "Größte organisatorische Herausforderung", placeholder: "z.B. Elternkommunikation, Notenübersicht, Materialablage", type: "textarea" }
+    ],
+    template: `Hilf mir bei der Organisation meines Unterrichtsalltags.
+
+Meine Situation:
+- Ich unterrichte {faecher} in den Klassen {klassen}
+- Meine größte organisatorische Herausforderung: {herausforderung}
+
+Erstelle mir:
+1. Eine Checkliste für die genannte Herausforderung mit konkreten Schritten
+2. Eine Vorlage/Struktur, die ich wiederverwenden kann (z.B. als Tabelle, Ordnerstruktur oder Ablaufplan)
+3. Drei zeitsparende Routinen, die ich sofort einführen kann und die mir pro Woche mindestens 30 Minuten sparen
+4. Formulierungsbausteine, die ich immer wieder brauche (z.B. für E-Mails an Eltern, Erinnerungen an Schüler, Übergabenotizen)
+
+Alles soll so einfach sein, dass ich es ohne Einarbeitung direkt nutzen kann.`
+  }
+];
+
+const categories = [...new Set(prompts.map(p => p.cat))];
+
+// ── Render Filter ──
+function renderFilters() {
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = `<button class="filter-btn active" data-cat="all">Alle</button>` +
+    categories.map(c => `<button class="filter-btn" data-cat="${c}">${c}</button>`).join('');
+  bar.addEventListener('click', e => {
+    if (!e.target.classList.contains('filter-btn')) return;
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    renderGrid(e.target.dataset.cat);
+  });
+}
+
+// ── Render Grid ──
+function renderGrid(filter = 'all') {
+  const grid = document.getElementById('grid');
+  const filtered = filter === 'all' ? prompts : prompts.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="card" data-idx="${p.num - 1}">
+      <div class="card-num">Prompt ${String(p.num).padStart(2,'0')}</div>
+      <div class="card-cat">${p.cat}</div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-arrow">&#8594;</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openModal(parseInt(card.dataset.idx)));
+  });
+}
+
+// ── Modal ──
+let currentIdx = 0;
+
+function openModal(idx) {
+  currentIdx = idx;
+  const p = prompts[idx];
+  document.getElementById('modalNum').textContent = `Prompt ${String(p.num).padStart(2,'0')} / 20`;
+  document.getElementById('modalCat').textContent = p.cat;
+  document.getElementById('modalTitle').textContent = p.title;
+
+  const fields = document.getElementById('formFields');
+  const hasTextarea = p.fields.some(f => f.type === 'textarea');
+  fields.className = p.fields.length <= 2 && !hasTextarea ? 'form-grid single' : 'form-grid';
+  fields.innerHTML = p.fields.map(f => {
+    const isWide = f.type === 'textarea' || p.fields.length <= 2;
+    const cls = isWide ? 'form-group full' : 'form-group';
+    if (f.type === 'textarea') {
+      return `<div class="${cls}">
+        <label class="form-label">${f.label}</label>
+        <textarea class="form-textarea" data-field="${f.id}" placeholder="${f.placeholder}" rows="3"></textarea>
+      </div>`;
+    }
+    return `<div class="${cls}">
+      <label class="form-label">${f.label}</label>
+      <input class="form-input" type="text" data-field="${f.id}" placeholder="${f.placeholder}">
+    </div>`;
+  }).join('');
+
+  fields.querySelectorAll('.form-input,.form-textarea').forEach(el => {
+    el.addEventListener('input', () => updateOutput(idx));
+  });
+
+  document.getElementById('navPrev').disabled = idx === 0;
+  document.getElementById('navNext').disabled = idx === prompts.length - 1;
+
+  updateOutput(idx);
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.classList.remove('modal-open');
+}
+
+function updateOutput(idx) {
+  const p = prompts[idx];
+  let text = p.template;
+  const output = document.getElementById('outputText');
+
+  p.fields.forEach(f => {
+    const el = document.querySelector(`[data-field="${f.id}"]`);
+    const val = el ? el.value.trim() : '';
+    const re = new RegExp(`\\{${f.id}\\}`, 'g');
+    if (val) {
+      text = text.replace(re, val);
+    } else {
+      text = text.replace(re, `[${f.label}]`);
+    }
+  });
+
+  // Highlight remaining placeholders
+  output.innerHTML = text.replace(/\[([^\]]+)\]/g, '<span class="placeholder">[$1]</span>');
+}
+
+function copyOutput() {
+  const text = document.getElementById('outputText').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('btnCopy');
+    btn.textContent = 'Kopiert!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Kopieren'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function resetForm() {
+  document.querySelectorAll('#formFields .form-input, #formFields .form-textarea').forEach(el => el.value = '');
+  updateOutput(currentIdx);
+}
+
+// ── Events ──
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (document.getElementById('modalOverlay').classList.contains('show')) {
+    if (e.key === 'ArrowLeft' && currentIdx > 0) openModal(currentIdx - 1);
+    if (e.key === 'ArrowRight' && currentIdx < prompts.length - 1) openModal(currentIdx + 1);
+  }
+});
+document.getElementById('navPrev').addEventListener('click', () => { if (currentIdx > 0) openModal(currentIdx - 1); });
+document.getElementById('navNext').addEventListener('click', () => { if (currentIdx < prompts.length - 1) openModal(currentIdx + 1); });
+document.getElementById('btnCopy').addEventListener('click', copyOutput);
+document.getElementById('btnReset').addEventListener('click', resetForm);
+
+// ── Init ──
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
